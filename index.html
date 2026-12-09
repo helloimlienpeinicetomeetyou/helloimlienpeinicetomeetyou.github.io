@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你的名字 - 个人主页</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --link-color: #1a5fb4;
+      --link-hover: #0d3b75;
+      --border-color: #e5e7eb;
+      --tag-bg: #f3f4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.7;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* 顶部个人资料区 */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .profile-info h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .profile-links span {
+      color: #cccccc;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    /* 通用区块 */
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    /* 动态/新闻列表 */
+    .news-list {
+      list-style: none;
+    }
+
+    .news-list li {
+      margin-bottom: 8px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .news-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* 论文与项目卡片 */
+    .item {
+      margin-bottom: 20px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    .item-authors {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .item-venue {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .item-links a {
+      display: inline-block;
+      font-size: 0.85rem;
+      background: var(--tag-bg);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      color: var(--text-main);
+    }
+
+    .item-links a:hover {
+      background: #e5e7eb;
+      text-decoration: none;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .profile-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 头部信息 -->
+  <header>
+    <div class="profile-info">
+      <h1>张三 (San Zhang)</h1>
+      <div class="profile-subtitle">计算机科学硕士研究生 · 某某大学</div>
+      <p>
+        你好！我目前在某某实验室从事机器学习与自然语言处理方向的研究，关注大模型推理优化与多模态交互。在此之前，我于某某大学获得工学学士学位。
+      </p>
+      <div class="profile-links">
+        <a href="mailto:you@example.com">Email</a>
+        <span>/</span>
+        <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+        <span>/</span>
+        <a href="https://scholar.google.com/" target="_blank">Google Scholar</a>
+        <span>/</span>
+        <a href="#" target="_blank">简历 (CV)</a>
+      </div>
+    </div>
+    <!-- 替换为你的头像图片路径，如 avatar.jpg -->
+    <img class="avatar" src="https://via.placeholder.com/150" alt="个人头像" />
+  </header>
+
+  <!-- 最新动态 -->
+  <section>
+    <h2>最新动态 (News)</h2>
+    <ul class="news-list">
+      <li>
+        <span class="news-date">[2026-10]</span>
+        <span>一篇关于高效推理的论文被 NeurIPS 2026 接收。</span>
+      </li>
+      <li>
+        <span class="news-date">[2026-06]</span>
+        <span>加入某某科技研究院开始暑期实习。</span>
+      </li>
+      <li>
+        <span class="news-date">[2025-09]</span>
+        <span>正式入学某某大学攻读硕士学位。</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 代表性论文 / 项目 -->
+  <section>
+    <h2>论文与项目 (Publications & Projects)</h2>
+
+    <div class="item">
+      <div class="item-title">Towards Fast and Reliable Reasoning in Compact Language Models</div>
+      <div class="item-authors"><strong>San Zhang</strong>, Si Li, Wu Wang</div>
+      <div class="item-venue">Advances in Neural Information Processing Systems (NeurIPS), 2026</div>
+      <div class="item-links">
+        <a href="#">Paper</a>
+        <a href="#">Code</a>
+        <a href="#">Project Page</a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-title">Minimalist Personal Website Generator</div>
+      <div class="item-authors"><strong>San Zhang</strong></div>
+      <div class="item-venue">开源工具项目 · 500+ Stars on GitHub</div>
+      <div class="item-links">
+        <a href="#">GitHub</a>
+        <a href="#">Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section>
+    <h2>教育经历 (Education)</h2>
+    <ul class="news-list">
+      <li>
+        <span class="news-date">2025 - 至今</span>
+        <span><strong>某某大学</strong> · 计算机科学与技术 · 硕士</span>
+      </li>
+      <li>
+        <span class="news-date">2021 - 2025</span>
+        <span><strong>某某大学</strong> · 软件工程 · 学士</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    Last updated: December 2026 · Hosted on GitHub Pages
+  </footer>
+
+</body>
+</html>
